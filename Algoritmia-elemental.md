@@ -89,3 +89,65 @@ En el estudio de algoritmos, resolver problemas implica:
 Se pueden utilizar fórmulas cerradas (como en el ejemplo anterior) para optimizar problemas simples, reduciendo su complejidad a `O(1)`.
 
 ---
+
+## 1.2 Eficiencia de los Algoritmos
+
+La eficiencia de un algoritmo describe los recursos que requiere para resolver un problema, usualmente en términos de **tiempo de ejecución** y **uso de memoria**. Es fundamental para comparar distintas soluciones a un mismo problema.
+
+### Tipos de eficiencia:
+
+- **Eficiencia temporal**: Tiempo que tarda en ejecutarse el algoritmo, generalmente en función del tamaño de la entrada `n`.
+- **Eficiencia espacial**: Cantidad de memoria adicional que utiliza el algoritmo durante su ejecución.
+
+### Notación asintótica:
+
+Se utiliza para describir el comportamiento del algoritmo cuando `n` crece hacia el infinito:
+
+- **O grande (`O(f(n))`)**: Cota superior. Indica el peor caso.
+- **Ω grande (`Ω(f(n))`)**: Cota inferior. Indica el mejor caso.
+- **Θ grande (`Θ(f(n))`)**: Cota ajustada. Indica el caso promedio si coincide con el mejor y peor caso.
+
+### Ejemplos comunes:
+
+| Algoritmo                    | Complejidad Temporal |
+|-----------------------------|----------------------|
+| Búsqueda lineal             | `O(n)`               |
+| Búsqueda binaria            | `O(log n)`           |
+| Ordenamiento por burbuja    | `O(n²)`              |
+| Mergesort                   | `O(n log n)`         |
+| Algoritmo de Euclides       | `O(log n)`           |
+
+### Importancia:
+
+Un algoritmo ineficiente puede funcionar bien con entradas pequeñas pero volverse inusable con entradas grandes. Por ello, el análisis de eficiencia es crucial para aplicaciones del mundo real.
+
+---
+
+## 1.3 Caso Medio
+
+El **caso medio** (o caso promedio) es una medida de eficiencia que evalúa el rendimiento esperado de un algoritmo considerando todas las entradas posibles y su probabilidad.
+
+### Comparación de casos:
+
+- **Peor caso (worst case)**: La entrada que hace que el algoritmo tarde más.
+- **Mejor caso (best case)**: La entrada más favorable.
+- **Caso medio (average case)**: El comportamiento esperado en entradas aleatorias.
+
+### ¿Por qué es importante?
+
+Aunque el peor caso da una garantía, en muchos casos prácticos lo más relevante es cómo se comporta el algoritmo "en general".
+
+### Ejemplo: Búsqueda lineal
+
+Supongamos que se desea buscar un elemento en una lista de tamaño `n`:
+
+- **Mejor caso**: el elemento está en la primera posición → `O(1)`
+- **Peor caso**: el elemento está en la última posición o no está → `O(n)`
+- **Caso medio**: el elemento está en una posición aleatoria → se espera recorrer `n/2` elementos → `O(n)`
+
+> Nota: Para calcular formalmente el caso medio, a menudo se requiere:
+> - Conocer la distribución de las entradas.
+> - Sumar el tiempo de cada posible entrada multiplicado por su probabilidad.
+
+---
+
