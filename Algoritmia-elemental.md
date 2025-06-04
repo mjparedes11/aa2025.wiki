@@ -150,4 +150,74 @@ Supongamos que se desea buscar un elemento en una lista de tamaño `n`:
 > - Sumar el tiempo de cada posible entrada multiplicado por su probabilidad.
 
 ---
+# 2. Conoce las características, partes y notación de un algoritmo
+
+Un **algoritmo** es una secuencia finita de pasos lógicos y definidos que permite resolver un problema o realizar una tarea específica. Estudiar sus características, partes y notación es clave para diseñar soluciones eficientes y correctas.
+
+## 2.1 Fundamentos
+
+### ¿Qué es un algoritmo?
+
+- **Definición**: Conjunto ordenado de instrucciones o pasos definidos, no ambiguos y finitos que transforman una entrada en una salida.
+- **Propiedades básicas**:
+  - **Finitud**: debe terminar en un número finito de pasos.
+  - **Definición**: cada paso debe estar claramente especificado.
+  - **Entrada**: debe tener cero o más entradas.
+  - **Salida**: debe producir al menos una salida.
+  - **Efectividad**: cada paso debe ser lo suficientemente básico para ser realizado.
+
+### Partes de un algoritmo
+
+1. **Entrada**: datos iniciales que recibe el algoritmo.
+2. **Procesamiento**: conjunto de pasos o instrucciones aplicadas a las entradas.
+3. **Salida**: resultados obtenidos tras el procesamiento.
+
+### Notación de algoritmos
+
+- **Pseudocódigo**: forma común de representar algoritmos con una sintaxis parecida a lenguajes de programación.
+- **Diagramas de flujo**: representación gráfica del algoritmo con bloques y flechas.
+- **Lenguaje natural estructurado**: descripción verbal clara, ordenada y precisa.
+
+---
+
+## 2.1.4 Caso Peor
+
+El **caso peor** (`worst case`) de un algoritmo es el escenario donde la entrada provoca el mayor número de operaciones posibles, es decir, el tiempo de ejecución más largo.
+
+### Características:
+
+- Proporciona una **cota superior** del tiempo de ejecución.
+- Es útil para garantizar un rendimiento mínimo en todas las condiciones.
+- Se expresa en notación `O(f(n))`.
+
+### Ejemplo:
+
+**Búsqueda lineal** en una lista de `n` elementos:
+- **Caso peor**: el elemento no está en la lista → el algoritmo debe revisar los `n` elementos → `O(n)`
+
+**Ordenamiento por burbuja**:
+- En el peor caso (lista completamente invertida), se hacen `n(n-1)/2` comparaciones → `O(n²)`
+
+---
+
+## 2.1.5 Operación Elemental
+
+Una **operación elemental** es una acción básica del algoritmo cuyo costo se considera constante e indivisible. Se utiliza para contar y comparar la eficiencia de algoritmos.
+
+### Tipos comunes:
+
+- Comparaciones (e.g., `a > b`)
+- Asignaciones (e.g., `x = 5`)
+- Accesos a memoria (e.g., `arr[i]`)
+- Aritmética básica (e.g., `a + b`, `a * b`)
+
+### Importancia:
+
+- Sirve como unidad de medida para analizar la **complejidad algorítmica**.
+- Al contar cuántas operaciones elementales realiza un algoritmo, se puede estimar su **tiempo de ejecución relativo**.
+
+> En el análisis de eficiencia, no se mide el tiempo exacto, sino el número de operaciones elementales en función del tamaño de la entrada.
+
+---
+
 
