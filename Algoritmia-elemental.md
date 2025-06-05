@@ -248,15 +248,7 @@ La notación **"orden de"** se refiere a la **notación O grande**, que describe
 | `O(n²)`  | Tiempo cuadrático                 |
 | `O(2ⁿ)`  | Tiempo exponencial                |
 
-### Comparación gráfica (crecimiento asintótico)
 
-A medida que `n` crece, algunos algoritmos escalan mucho mejor que otros. Por ejemplo, un algoritmo `O(log n)` será mucho más rápido en entradas grandes que uno `O(n²)`.
-
-```plaintext
-Crecimiento relativo (de menor a mayor):
-O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!)
-
----
 
 # 2. Caracterización de los tiempos de ejecución
 
@@ -369,7 +361,7 @@ para i desde 1 hasta n hacer
 
 mientras x < n hacer
    x ← x * 2
-
+```
 ---
 # 3. Análisis de Algoritmos
 
