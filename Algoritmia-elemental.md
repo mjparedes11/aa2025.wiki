@@ -221,3 +221,210 @@ Una **operación elemental** es una acción básica del algoritmo cuyo costo se 
 ---
 
 
+# 2. Notación Asintótica
+
+La **notación asintótica** permite describir el comportamiento de un algoritmo cuando el tamaño de la entrada crece indefinidamente. No mide tiempos concretos, sino cómo se comporta la eficiencia en función del tamaño `n`.
+
+Es una herramienta fundamental para comparar algoritmos independientemente del lenguaje, hardware o implementación específica.
+
+## 2.1 Notación para el "orden de"
+
+La notación **"orden de"** se refiere a la **notación O grande**, que describe la **cota superior** del número de operaciones elementales que realiza un algoritmo.
+
+### Notación O (O grande)
+
+- Se escribe como: `O(f(n))`
+- Significa: “el algoritmo realiza, como máximo, una cantidad de operaciones proporcional a `f(n)`”.
+- Se utiliza para representar el **peor caso**.
+
+### Ejemplos comunes:
+
+| Expresión | Interpretación                    |
+|----------|-----------------------------------|
+| `O(1)`   | Tiempo constante                  |
+| `O(log n)` | Tiempo logarítmico              |
+| `O(n)`   | Tiempo lineal                     |
+| `O(n log n)` | Tiempo lineal-logarítmico     |
+| `O(n²)`  | Tiempo cuadrático                 |
+| `O(2ⁿ)`  | Tiempo exponencial                |
+
+### Comparación gráfica (crecimiento asintótico)
+
+A medida que `n` crece, algunos algoritmos escalan mucho mejor que otros. Por ejemplo, un algoritmo `O(log n)` será mucho más rápido en entradas grandes que uno `O(n²)`.
+
+```plaintext
+Crecimiento relativo (de menor a mayor):
+O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!)
+
+---
+
+# 2. Caracterización de los tiempos de ejecución
+
+Para evaluar la eficiencia de un algoritmo, no basta con analizar solo el peor caso. La **caracterización del tiempo de ejecución** implica observar cómo se comporta el algoritmo en distintos escenarios mediante notaciones asintóticas.
+
+## 2.2 Notación Omega (Ω)
+
+La **notación Omega** describe una **cota inferior** del tiempo de ejecución de un algoritmo, es decir, el mínimo de operaciones que realizará para ciertas entradas.
+
+### Definición:
+
+- Se escribe como: `Ω(f(n))`
+- Significa: *el algoritmo ejecuta al menos una cantidad proporcional a `f(n)` de operaciones para entradas suficientemente grandes*.
+
+### Uso:
+
+- Representa el **mejor caso**.
+- Útil para establecer una base de eficiencia mínima.
+
+### Ejemplo:
+
+Para un algoritmo de búsqueda lineal:
+
+- El mejor caso es encontrar el elemento en la primera posición.
+- Complejidad: `Ω(1)`
+
+---
+
+## 2.3 Notación Theta (Θ)
+
+La **notación Theta** describe una **cota ajustada** del tiempo de ejecución: cuando tanto la cota inferior como la superior coinciden.
+
+### Definición:
+
+- Se escribe como: `Θ(f(n))`
+- Significa: *el algoritmo realiza operaciones proporcionalmente iguales a `f(n)` en todos los casos relevantes*.
+
+### Uso:
+
+- Representa el **caso promedio o comportamiento exacto** cuando es conocido.
+- Implica que `O(f(n))` y `Ω(f(n))` son válidas al mismo tiempo.
+
+### Ejemplo:
+
+Para el algoritmo **Mergesort**, en todos los casos:
+
+- Complejidad: `Θ(n log n)`
+
+---
+
+## 2.4 Notación Asintótica Condicional
+
+La **notación asintótica condicional** se utiliza para describir el comportamiento de un algoritmo bajo ciertas condiciones específicas sobre la entrada o estructura del problema.
+
+### Características:
+
+- No describe el tiempo de ejecución general, sino bajo **hipótesis particulares**.
+- Útil cuando los datos de entrada cumplen con ciertas restricciones.
+- Se usa para análisis **más realistas o contextuales** que el análisis clásico.
+
+### Ejemplo:
+
+En algoritmos probabilísticos o heurísticos:
+
+- “El algoritmo tiene complejidad `O(n)` si los datos están casi ordenados”.
+- “Tiene `O(n log n)` en el caso general, pero `Θ(n)` en el caso mejor, si los elementos están previamente ordenados”.
+
+---
+
+## Resumen de notaciones:
+
+| Notación | Tipo de cota  | Describe              |
+|----------|----------------|------------------------|
+| `O(f(n))` | Cota superior | Peor caso              |
+| `Ω(f(n))` | Cota inferior | Mejor caso             |
+| `Θ(f(n))` | Cota ajustada | Caso promedio/exacto   |
+
+---
+
+# 3. Análisis de Algoritmos
+
+El **análisis de algoritmos** consiste en estudiar su comportamiento para determinar su eficiencia, expresada en función del tiempo y del uso de memoria. Este análisis se realiza con base en la estructura del algoritmo, sin necesidad de ejecutarlo.
+
+## 3.1 Estructuras de Control
+
+Las **estructuras de control** determinan el flujo de ejecución de un algoritmo. Son fundamentales para el análisis porque afectan directamente la cantidad de operaciones y, por lo tanto, la eficiencia.
+
+### Tipos principales:
+
+#### 1. Secuencia
+
+- Instrucciones ejecutadas una tras otra en orden.
+- Tiempo de ejecución: suma de tiempos individuales → `O(1)` por instrucción.
+
+```pseudocode
+x ← a + b
+y ← x * 2
+
+si (x > 0) entonces
+   ejecutar A  // O(f(n))
+sino
+   ejecutar B  // O(g(n))
+
+para i desde 1 hasta n hacer
+   ejecutar algo  // O(1)
+
+para i desde 1 hasta n hacer
+   para j desde 1 hasta n hacer
+       ejecutar algo  // O(1)
+
+mientras x < n hacer
+   x ← x * 2
+
+---
+# 3. Análisis de Algoritmos
+
+El análisis de algoritmos permite evaluar su eficiencia, usualmente en términos de tiempo y espacio, considerando diferentes escenarios. Además del peor caso, existen otros enfoques útiles para entender su comportamiento real.
+
+---
+
+## 3.2 Análisis del Caso Medio
+
+El **análisis del caso medio** estima el tiempo de ejecución promedio considerando todas las posibles entradas, asumiendo una distribución de probabilidades.
+
+### Características:
+
+- Más realista que el peor caso, aunque depende de conocer la **distribución de las entradas**.
+- Suele ser más complejo de calcular.
+
+### Ejemplo:
+
+**Búsqueda lineal** en una lista de `n` elementos:
+
+- Caso mejor: `O(1)` (el primer elemento es el buscado).
+- Caso peor: `O(n)` (el elemento está al final o no está).
+- **Caso medio**: `O(n/2)`, que es `O(n)` asintóticamente.
+
+---
+
+## 3.3 Análisis Amortizado
+
+El **análisis amortizado** calcula el costo promedio de una operación en el peor de los casos, pero considerando una secuencia de operaciones, no una sola.
+
+### Características:
+
+- Utilizado cuando operaciones caras son compensadas por muchas operaciones baratas.
+- Muy útil en estructuras de datos dinámicas (como pilas, colas o arreglos redimensionables).
+
+### Métodos comunes:
+
+1. **Promedio agregado**: divide el costo total entre el número de operaciones.
+2. **Contabilidad**: asigna "créditos" a operaciones baratas que se usan para pagar operaciones costosas futuras.
+3. **Método del potencial**: define una función potencial que mide el trabajo acumulado.
+
+### Ejemplo:
+
+**Vector dinámico (array redimensionable)** que se duplica al llenarse:
+
+- Insertar `n` elementos puede parecer `O(n²)`.
+- Pero el costo amortizado por inserción es `O(1)`.
+
+---
+
+## 3.4 Recurrencias
+
+Las **recurrencias** se usan para expresar el tiempo de ejecución de algoritmos recursivos mediante fórmulas que se definen a sí mismas.
+
+### Forma general:
+
+```plaintext
+T(n) = a·T(n/b) + f(n)
